@@ -146,3 +146,18 @@ duplicate_counts
 
    ```
 
+## Create tables for Director, cast, country and genre 
+
+   ```
+    df_director = df[['show_id', 'director']].copy()
+
+    df_director.to_sql(
+    name="netflix_director",
+    con=engine,
+    if_exists="replace",
+    index=False
+    )
+
+    print("New table created successfully!")
+
+   ```
