@@ -107,6 +107,42 @@ except Exception as e:
     df = pd.read_csv('netflix.csv')
     df.head(3)
 
+# Data Cleaning 
+ 
+ ## Remove the duplicates rows
 
+ ```
+  
+from sqlalchemy import text
 
+query = text("""
+    DELETE t1
+    FROM netflix_data AS t1
+    INNER JOIN netflix_data AS t2
+        ON t1.title = t2.title
+        AND t1.show_id > t2.show_id
+""")
+
+with engine.begin() as conn:
+    result = conn.execute(query)
+
+print(f"{result.rowcount} duplicate rows removed.")
+
+ ```
+
+ ## Verify the duplicates in the DataFrame based on the 'title' column
+
+   ```
+    query = """
+SELECT title, COUNT(*) AS num
+FROM netflix_data
+GROUP BY title
+HAVING COUNT(*) > 1
+
+"""
+
+duplicate_counts = pd.read_sql_query(query, engine)
+duplicate_counts
+
+   ```
 
